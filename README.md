@@ -1,6 +1,8 @@
 <div align="center">
 
-# bitnet.cpp
+# NANA
+
+Noqeri Advanced Neural Architecture — a BitNet-derived native runtime.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 ![version](https://img.shields.io/badge/version-1.0-blue)
@@ -48,6 +50,28 @@
 </div>
 
 ## Overview
+
+NANA keeps the inherited BitNet CPU/GPU kernels as its compatibility baseline and
+adds a small, dependency-free native facade. The native layer validates NQON,
+NQONL, NQSV and NQNX without executing metadata or custom code. Noqeri memory
+and compute providers are optional; the portable C++ path remains the default.
+
+Build the native layer and run its format checks with:
+
+```bash
+cmake -S . -B build -DNANA_BUILD_TOOLS=ON
+cmake --build build -j2
+ctest --test-dir build --output-on-failure
+```
+
+`nana-inspect model.nqnx` performs bounded NQNX header/directory validation.
+
+## Licensing
+
+The inherited BitNet/llama.cpp code retains its original MIT and third-party
+notices. New NANA native-layer code is Apache-2.0 licensed; see `LICENSE-APACHE`
+and `NOTICE`. This is an additive licensing change and does not revoke earlier
+permissions.
 
 bitnet.cpp is the official inference framework for 1-bit LLMs (e.g., BitNet b1.58). It offers a suite of optimized kernels that support **fast** and **lossless** inference of 1.58-bit models on **CPU** and **GPU** (NPU support coming next).
 

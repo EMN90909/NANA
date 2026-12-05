@@ -1,0 +1,22 @@
+add_library(nana_native STATIC nana.cpp)
+target_include_directories(nana_native PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+target_compile_features(nana_native PUBLIC cxx_std_17)
+target_link_libraries(nana_native PUBLIC Threads::Threads)
+
+if (NANA_ENABLE_NOQERI)
+    if (NOT NANA_NOQERI_INCLUDE_DIR)
+        message(FATAL_ERROR "NANA_ENABLE_NOQERI requires NANA_NOQERI_INCLUDE_DIR")
+    endif()
+    add_library(nana_noqeri_provider STATIC noqeri_provider.cpp)
+    target_include_directories(nana_noqeri_provider PRIVATE ${NANA_NOQERI_INCLUDE_DIR})
+    target_link_libraries(nana_noqeri_provider PUBLIC nana_native)
+endif()
+
+if (NANA_BUILD_TOOLS)
+    add_executable(nana-inspect inspect.cpp)
+    target_link_libraries(nana-inspect PRIVATE nana_native)
+endif()
+
+add_executable(nana-native-test native_test.cpp)
+target_link_libraries(nana-native-test PRIVATE nana_native)
+add_test(NAME nana-native-test COMMAND nana-native-test)

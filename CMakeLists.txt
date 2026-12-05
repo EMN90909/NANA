@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)  # for add_link_options and implicit target directories.
-project("bitnet.cpp" C CXX)
+project("NANA" VERSION 0.1.0 LANGUAGES C CXX)
 include(CheckIncludeFileCXX)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -14,8 +14,12 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 # option list
 option(BITNET_ARM_TL1    "bitnet.cpp: use tl1 on arm platform"    OFF)
 option(BITNET_X86_TL2    "bitnet.cpp: use tl2 on x86 platform"    OFF)
+option(NANA_BUILD_TOOLS  "Build the native NANA format inspection tool" ON)
+option(NANA_ENABLE_NOQERI "Build the optional Noqeri provider adapter" OFF)
+set(NANA_NOQERI_INCLUDE_DIR "" CACHE PATH "Noqeri Include directory")
 
 
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED true)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED true)
@@ -37,6 +41,9 @@ if (CMAKE_C_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 endif()
 
 find_package(Threads REQUIRED)
+
+enable_testing()
+add_subdirectory(native)
 
 add_subdirectory(src)
 set(LLAMA_BUILD_SERVER ON CACHE BOOL "Build llama.cpp server" FORCE)

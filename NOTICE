@@ -1,0 +1,6 @@
+NANA (Noqeri Advanced Neural Architecture)
+
+Copyright 2026 NANA contributors.
+
+The repository contains inherited BitNet and third-party components with their
+own copyright and license notices. See LICENSE and 3rdparty/llama.cpp/licenses.
